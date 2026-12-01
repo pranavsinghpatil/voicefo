@@ -1,19 +1,17 @@
-# voicefo - Local Developer Voice Agent
+# voicefo
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Groq](https://img.shields.io/badge/STT-Groq%20Whisper-F55036)](https://console.groq.com/)
+[![Ollama](https://img.shields.io/badge/LLM-Ollama%20local-black)](https://ollama.ai/)
 
 A voice-first AI agent that plans, validates, and safely executes local developer actions from spoken commands.
 
-**Mem0 AI/ML & Generative AI Developer Intern Assignment Submission**
+<img width="775" height="450" alt="voicefo screenshot" src="https://github.com/user-attachments/assets/f6ce0cbe-572a-4f5b-ab77-2720270026c1" />
 
-<img width="775" height="450" alt="Screenshot 2026-04-17 222747" src="https://github.com/user-attachments/assets/f6ce0cbe-572a-4f5b-ab77-2720270026c1" />
-
+**Demo video:** [youtu.be/lTxMUjATnuw](https://youtu.be/lTxMUjATnuw) · **Write-up:** [Beyond the Chatbot — Orchestrating a Safe Local Voice Agent](https://open.substack.com/pub/pranavenv/p/beyond-the-chatbot-orchestrating?r=37wmz5&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true)
 
 ---
-
-## Deliverables
-
-- **Demo Video:** [Link to Video](https://youtu.be/lTxMUjATnuw)
-- **Technical Article:** [Link to Article](https://open.substack.com/pub/pranavenv/p/beyond-the-chatbot-orchestrating?r=37wmz5&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true)
-- **Source Code:** [github.com/pranavsinghpatil/voicefo](https://github.com/pranavsinghpatil/voicefo)
 
 ---
 
@@ -110,6 +108,15 @@ voicefo/
 
 ## Safety & Security
 
-- **Path Sanitization**: Enrollment of `os.path.basename()` on all user-supplied filenames to prevent directory traversal attacks.
+- **Path Sanitization**: `os.path.basename()` on all user-supplied filenames to prevent directory traversal attacks.
 - **Prompt Guard**: System-level directives to prevent prompt injection and unauthorized command execution.
-- **Validation Gate**: A mandatory manual approval step for all physical file system mutations.
+- **Validation Gate**: Mandatory manual approval step for all file system mutations.
+
+---
+
+## Limitations
+
+- Output is sandboxed to `/output` — it cannot modify arbitrary filesystem paths by design.
+- Speech recognition accuracy depends on microphone quality and ambient noise; Groq Whisper performs better than the local fallback but requires network access.
+- The LLM planner runs locally via Ollama, so plan quality scales with the model size you have available. The confidence scores are model-reported, not externally validated.
+- No session persistence between runs — plan history and artifact state are in-memory only.
